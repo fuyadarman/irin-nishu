@@ -1,0 +1,332 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --rose: #ff5f9e;
+    --gold: #ffd479;
+    --violet: #8b5cf6;
+    --ink: #07030d;
+    --glass: rgba(255, 255, 255, 0.06);
+    --stroke: rgba(255, 255, 255, 0.16);
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #07030d;
+    font-family: 'Outfit', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+    color: #fdf5ff;
+    -webkit-font-smoothing: antialiased;
+}
+
+#bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    display: block;
+    touch-action: none;
+}
+
+.vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+        radial-gradient(120% 80% at 50% 0%, rgba(255, 212, 121, 0.10), transparent 58%),
+        radial-gradient(100% 70% at 50% 112%, rgba(139, 92, 246, 0.18), transparent 62%),
+        radial-gradient(closest-side at 50% 42%, transparent 50%, rgba(3, 1, 8, 0.86) 100%);
+}
+
+/* ---------- Loader ---------- */
+#loader {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    background: radial-gradient(circle at 50% 45%, #1a0620, #05010a 70%);
+    transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+#loader.hidden { opacity: 0; visibility: hidden; display: none !important; }
+#loader.hidden .loader-ring { animation: none; }
+
+.loader-ring {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.12);
+    border-top-color: var(--gold);
+    border-right-color: var(--rose);
+    animation: spin 0.9s linear infinite;
+    box-shadow: 0 0 30px rgba(255, 212, 121, 0.45);
+}
+.loader-text {
+    font-size: 12px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.65);
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Top bar ---------- */
+.topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px;
+    pointer-events: none;
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    letter-spacing: 0.30em;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+}
+.brand em {
+    font-style: normal;
+    background: linear-gradient(90deg, var(--gold), var(--rose));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.brand-dot {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--rose));
+    box-shadow: 0 0 14px var(--gold);
+    animation: pulseDot 2.4s ease-in-out infinite;
+}
+@keyframes pulseDot {
+    0%, 100% { transform: scale(1); opacity: 0.85; }
+    50% { transform: scale(1.5); opacity: 1; }
+}
+.badge {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--stroke);
+    background: var(--glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: var(--gold);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    position: fixed;
+    z-index: 10;
+    top: 66px;
+    left: 0; right: 0;
+    text-align: center;
+    padding: 0 20px;
+    pointer-events: none;
+}
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: rgba(255, 212, 121, 0.82);
+    margin-bottom: 10px;
+}
+.title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 300;
+    font-size: clamp(26px, 7.2vw, 54px);
+    line-height: 1.02;
+    letter-spacing: 0.01em;
+    text-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+.title span {
+    display: block;
+    font-weight: 600;
+    font-style: italic;
+    background: linear-gradient(100deg, #ffe6b8 0%, var(--gold) 30%, var(--rose) 68%, #c084fc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 22px rgba(255, 138, 180, 0.35));
+}
+.year {
+    margin-top: 4px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 200;
+    font-size: clamp(38px, 12.5vw, 92px);
+    line-height: 1;
+    letter-spacing: 0.14em;
+    background: linear-gradient(180deg, #fff8e6 0%, var(--gold) 45%, var(--rose) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 30px rgba(255, 212, 121, 0.35));
+}
+
+/* ---------- Letter card ---------- */
+.letter {
+    position: fixed;
+    z-index: 14;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 68px;
+    width: min(620px, calc(100vw - 26px));
+    max-height: 36vh;
+    border-radius: 20px;
+    border: 1px solid var(--stroke);
+    background: linear-gradient(180deg, rgba(26, 9, 36, 0.74), rgba(9, 3, 16, 0.90));
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    box-shadow: 0 26px 70px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+    transition: max-height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.letter.collapsed { max-height: 52px; }
+
+.letter-toggle {
+    width: 100%;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+.letter-toggle span {
+    color: rgba(255, 255, 255, 0.42);
+    letter-spacing: 0.14em;
+}
+
+.letter-body {
+    padding: 0 22px 22px;
+    max-height: calc(36vh - 52px);
+    overflow-y: auto;
+    font-family: 'Hind Siliguri', system-ui, sans-serif;
+    font-size: 14.4px;
+    line-height: 1.95;
+    color: rgba(255, 246, 255, 0.9);
+    text-align: left;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 212, 121, 0.5) transparent;
+}
+.letter-body::-webkit-scrollbar { width: 5px; }
+.letter-body::-webkit-scrollbar-thumb {
+    background: rgba(255, 212, 121, 0.45);
+    border-radius: 999px;
+}
+.letter-body p { margin-bottom: 12px; }
+.letter-body p:first-child {
+    color: #fff;
+    font-size: 15.4px;
+    margin-bottom: 10px;
+}
+.letter-body b { color: #ffd9ec; font-weight: 600; }
+.sign {
+    text-align: right;
+    margin-top: 16px;
+    color: var(--gold);
+    font-style: italic;
+    letter-spacing: 0.02em;
+}
+
+/* ---------- Control panel ---------- */
+.panel {
+    position: fixed;
+    z-index: 15;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 16px;
+    display: flex;
+    gap: 7px;
+    padding: 7px;
+    border-radius: 999px;
+    border: 1px solid var(--stroke);
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    max-width: calc(100vw - 20px);
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.pill {
+    appearance: none;
+    border: 0;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 400;
+    letter-spacing: 0.10em;
+    padding: 9px 13px;
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.78);
+    background: rgba(255, 255, 255, 0.05);
+    transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pill:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.14);
+    transform: translateY(-1px);
+}
+.pill.active {
+    color: #1b0a1f;
+    font-weight: 600;
+    background: linear-gradient(120deg, var(--gold), var(--rose));
+    box-shadow: 0 0 24px rgba(255, 212, 121, 0.6);
+}
+
+@media (max-width: 420px) {
+    .hero { top: 58px; }
+    .title { font-size: clamp(24px, 8vw, 34px); }
+    .year { font-size: clamp(36px, 16vw, 60px); }
+    .letter { bottom: 62px; max-height: 34vh; }
+    .letter-body { font-size: 13.2px; line-height: 1.85; max-height: calc(34vh - 52px); padding: 0 16px 18px; }
+    .panel { bottom: 12px; gap: 5px; padding: 6px; }
+    .pill { font-size: 9.6px; padding: 7px 10px; letter-spacing: 0.05em; }
+}
+
+
+
+/* ── Irin Nishu name line under title ── */
+.title .name {
+    display: block;
+    margin-top: 0.35em;
+    font-family: 'Cormorant Garamond', 'Hind Siliguri', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 0.46em;
+    letter-spacing: 0.06em;
+    background: linear-gradient(100deg, #ffe6b0 0%, #ff7fb0 42%, #c9a3ff 78%, #ffe6b0 100%);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: nameShine 6.5s linear infinite;
+    text-shadow: none;
+    filter: drop-shadow(0 0 14px rgba(255, 120, 170, 0.35));
+}
+
+@keyframes nameShine {
+    0% { background-position: 0% center; }
+    100% { background-position: 220% center; }
+}

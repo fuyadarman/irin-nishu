@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Happy New Year Irin Nishu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,600&family=Outfit:wght@200;300;500;700&family=Hind+Siliguri:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="style.css?v=11">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+</head>
+<body>
+    <canvas id="bg"></canvas>
+    <div class="vignette"></div>
+
+    <div id="loader">
+        <div class="loader-ring"></div>
+        <p class="loader-text">Loading New Year…</p>
+    </div>
+
+    <header class="topbar">
+        <div class="brand"><span class="brand-dot"></span>HAPPY <em>NEW YEAR</em> · IRIN NISHU</div>
+        <div class="badge">2027</div>
+    </header>
+
+    <main class="hero">
+        <p class="eyebrow">৩১ ডিসেম্বর · শুভ নববর্ষ</p>
+        <h1 class="title">Happy <span>New Year</span><em class="name">Irin Nishu</em></h1>
+        <div class="year">2027</div>
+    </main>
+
+    <section class="letter" id="letter">
+        <button class="letter-toggle" id="letterToggle">✉️ চিঠি <span>Letter</span></button>
+        <div class="letter-body" id="letterBody">
+            <p>প্রিয় <b>Irin Nishu</b>,</p>
+            <p>হয়তো তুমি আমার সাথে কথা বলতে চাও না, কিন্তু কিছু কথা তোমার জন্য — যেটা হয়তো না বললে নয়। তুমি আমার কাছে এই বছরের সেরা একজন মানুষ।</p>
+            <p>তোমার মধ্যে কিছু গুণ আছে যেগুলো আমাকে আসলেই মুগ্ধ করে; সেগুলোর মধ্যে রয়েছে তোমার সেই প্রাণবন্ত হাসি, যেটা বরাবরের মতোই আমাকে মুগ্ধ করে। তবে তুমি একটু লাজুক, কিন্তু তোমার কথা বলার ধরন আসলেই অনেক সুন্দর। আর যদি তোমার intelligence-এর কথা বলি, তাহলে তো এই চিঠি অনেক বড় হয়ে যাবে।</p>
+            <p>আর তোমার মনটা অনেক নরম — তুমি নিজের কথা না ভেবে অন্যের কথা ভাবো, যেটা আসলেই ভালো, কিন্তু সবসময় এর জন্য নয়। তবে তোমার কিছু opposite দিকও রয়েছে, আমি এগুলো নিয়ে কথা বলতে চাই না।</p>
+            <p>আর এই বছরে আমার পাশে থাকার জন্য ধন্যবাদ। আশা করি তোমার জন্য পরবর্তী বছর অনেক ভালো এবং খুশির হবে, ইনশাআল্লাহ।</p>
+            <p class="sign">— Your <b>Mustasim Fuyad</b></p>
+        </div>
+    </section>
+
+    <div class="panel" id="panel">
+        <button class="pill" data-action="rotate">⟳ Rotate</button>
+        <button class="pill" data-action="beat">♥ Heartbeat</button>
+        <button class="pill" data-action="fireworks">✦ Fireworks</button>
+        <button class="pill" data-action="reset">⤾ Reset</button>
+    </div>
+
+    <script defer src="main.js?v=11"></script>
+</body>
+</html>
